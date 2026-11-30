@@ -1,0 +1,63 @@
+
+:root {
+    --color-primario: #4b0652;
+    --color-secundario: #140b18;
+    --color-fondo: #f1f5f9;
+}
+
+body {
+    background-color: var(--color-fondo);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.navbar-clinica {
+    background-color: var(--color-primario);
+}
+
+.footer-clinica {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+.titulo-principal {
+    color: var(--color-primario);
+    font-weight: 700;
+}
+
+.card-modulo {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-modulo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.icono-modulo {
+    font-size: 2.5rem;
+    color: var(--color-secundario);
+}
+
+.btn-clinica {
+    background-color: var(--color-secundario);
+    color: white;
+    border: none;
+}
+
+.btn-clinica:hover {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+.table thead th {
+    background-color: var(--color-primario);
+    color: white;
+}
