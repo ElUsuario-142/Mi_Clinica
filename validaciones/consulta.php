@@ -12,17 +12,18 @@ function validarConsulta($datos, $conexion)
     $monto = $datos['monto_total'] ?? '';
     $urgencia = $datos['nivel_urgencia'] ?? '';
 
-    if (!is_numeric($monto) || $monto < 0 ||
-        !is_finite((float) $monto) || $monto > 3.4e38) {
-        $errores[] = "El monto ingresado no es válido.";
+    if (!is_numeric($monto) ||
+        !is_finite((float) $monto) ||
+        $monto < 0 || $monto > 3.4e38) {
+        $errores[] = "El monto total ingresado no es válido.";
     }
 
     if (!in_array($urgencia, ['baja', 'media', 'alta'], true)) {
         $errores[] = "El nivel de urgencia no es válido.";
     }
 
-    if (!$idPac || $idPac < 1) {
-        $errores[] = "Debe seleccionar un paciente.";
+    if (!$idPac || $idPac < 1 || $idPac > 2147483647) {
+        $errores[] = "Debe seleccionar un paciente válido.";
     } else {
         $sql = "SELECT id_pac FROM paciente WHERE id_pac = ?";
 
@@ -38,6 +39,5 @@ function validarConsulta($datos, $conexion)
 
         mysqli_stmt_close($stmt);
     }
-
     return $errores;
 }
