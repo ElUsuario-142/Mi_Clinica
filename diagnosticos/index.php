@@ -33,15 +33,10 @@ require_once __DIR__ . '/../includes/header.php';
                         <td>
                             <a href="editar.php?id=<?= $fila['id_diagno'] ?>"
                                 class="btn btn-warning btn-sm">Editar</a>
-                            <form action="eliminar.php" method="POST"
-                                class="d-inline"
-                                onsubmit="return confirm('¿Eliminar diagnóstico?')">
-                                <input type="hidden" name="id"
-                                    value="<?= $fila['id_diagno'] ?>">
-                                <button class="btn btn-danger btn-sm">
-                                    Eliminar
-                                </button>
-                            </form>
+                            <a href="eliminar.php?id=<?= $fila['id_diagno'] ?>"
+                                class="btn btn-danger btn-sm">
+                                Eliminar
+                            </a>
                         </td>
                     </tr>
                 <?php endwhile; ?>

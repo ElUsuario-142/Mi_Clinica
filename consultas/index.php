@@ -2,8 +2,10 @@
 require_once __DIR__ . '/../config/conexion.php';
 $sql = "SELECT c.*, p.nombre, p.apellido, d.diagnostico_principal
         FROM consulta c
-        INNER JOIN paciente p ON c.id_pac = p.id_pac
-        INNER JOIN diagnostico d ON p.id_diagno = d.id_diagno
+        INNER JOIN paciente p 
+        ON c.id_pac = p.id_pac
+        INNER JOIN diagnostico d
+        ON p.id_diagno = d.id_diagno
         ORDER BY c.id_consulta ASC";
 
 $resultado = mysqli_query($conexion, $sql);

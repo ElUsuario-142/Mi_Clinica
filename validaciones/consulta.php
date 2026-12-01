@@ -25,7 +25,11 @@ function validarConsulta($datos, $conexion)
     if (!$idPac || $idPac < 1 || $idPac > 2147483647) {
         $errores[] = "Debe seleccionar un paciente válido.";
     } else {
-        $sql = "SELECT id_pac FROM paciente WHERE id_pac = ?";
+        $sql = "SELECT p.id_pac
+        FROM paciente p
+        INNER JOIN diagnostico d
+        ON p.id_diagno = d.id_diagno
+        WHERE p.id_pac = ?";
 
         $stmt = mysqli_prepare($conexion, $sql);
         mysqli_stmt_bind_param($stmt, "i", $idPac);
@@ -34,7 +38,7 @@ function validarConsulta($datos, $conexion)
         $resultado = mysqli_stmt_get_result($stmt);
 
         if (mysqli_num_rows($resultado) === 0) {
-            $errores[] = "El paciente seleccionado no existe.";
+            $errores[] = "El paciente seleccionado no tiene un diagnóstico válido.";
         }
 
         mysqli_stmt_close($stmt);

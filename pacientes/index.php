@@ -4,7 +4,8 @@ require_once __DIR__ . '/../config/conexion.php';
 
 $sql = "SELECT p.*, d.diagnostico_principal
         FROM paciente p
-        INNER JOIN diagnostico d ON p.id_diagno = d.id_diagno
+        INNER JOIN diagnostico d 
+        ON p.id_diagno = d.id_diagno
         ORDER BY p.id_pac ASC";
 
 $resultado = mysqli_query($conexion, $sql);
@@ -53,12 +54,10 @@ require_once __DIR__ . '/../includes/header.php';
                         <td>
                             <a href="editar.php?id=<?= $fila['id_pac'] ?>"
                                 class="btn btn-warning btn-sm">Editar</a>
-                            <form action="eliminar.php" method="POST"
-                                class="d-inline"
-                                onsubmit="return confirm('¿Eliminar paciente?')">
-                                <input type="hidden" name="id" value="<?= $fila['id_pac'] ?>">
-                                <button class="btn btn-danger btn-sm">Eliminar</button>
-                            </form>
+                            <a href="eliminar.php?id=<?= $fila['id_pac'] ?>"
+                                class="btn btn-danger btn-sm">
+                                Eliminar
+                            </a>
                         </td>
                     </tr>
                 <?php endwhile; ?>
